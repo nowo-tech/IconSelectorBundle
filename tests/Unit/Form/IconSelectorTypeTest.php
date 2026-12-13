@@ -510,8 +510,8 @@ final class IconSelectorTypeTest extends TestCase
             self::assertContains('heroicons-outline:home', array_map(static fn (ChoiceView $c): string => $c->value, $view->vars['choices']), 'request ' . $request);
         }
 
-        self::assertCount(1, $this->cachedEntries($decorator, 'lists'));
-        self::assertCount(1, $this->cachedEntries($decorator, 'views'));
+        self::assertSame(1, $this->cachedEntries($decorator, 'lists'));
+        self::assertSame(1, $this->cachedEntries($decorator, 'views'));
     }
 
     public function testDifferentIconSetsGetTheirOwnCachedChoiceList(): void
@@ -531,7 +531,7 @@ final class IconSelectorTypeTest extends TestCase
         self::assertNotContains('bi:house', $heroValues);
         self::assertContains('bi:house', $biValues);
         self::assertNotContains('heroicons-outline:home', $biValues);
-        self::assertCount(2, $this->cachedEntries($decorator, 'lists'));
+        self::assertSame(2, $this->cachedEntries($decorator, 'lists'));
     }
 
     public function testCachedLoaderStillAcceptsSubmittedIconOutsideTheBaseList(): void
@@ -795,14 +795,14 @@ final class IconSelectorTypeTest extends TestCase
     }
 
     /**
-     * @return array<mixed>
+     * Number of cache entries; Symfony 7.4.26+ keeps the views in a WeakMap, earlier releases in an array.
      */
-    private function cachedEntries(CachingFactoryDecorator $decorator, string $property): array
+    private function cachedEntries(CachingFactoryDecorator $decorator, string $property): int
     {
         $entries = (new ReflectionProperty(CachingFactoryDecorator::class, $property))->getValue($decorator);
-        self::assertIsArray($entries);
+        self::assertTrue(is_countable($entries));
 
-        return $entries;
+        return count($entries);
     }
 
     /** Source ux_icons_local: the picker offers the committed icons only and refuses any other submitted id. */
