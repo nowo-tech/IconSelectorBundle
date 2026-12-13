@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[1.9.3] - 2026-12-13](#193---2026-12-13)
 - [[1.9.2] - 2026-11-25](#192---2026-11-25)
 - [[1.9.1] - 2026-11-24](#191---2026-11-24)
 - [[1.9.0] - 2026-11-23](#190---2026-11-23)
@@ -51,11 +52,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.9.3] - 2026-12-13
+
 ### Changed
 
 - PHP 8.6: `composer.json` allows PHP below 8.7 (was below 8.6). CI adds a forward-compatibility workflow with a
   PHP 8.6 cell and a Symfony 8.2 cell (stable Symfony 8.2.0).
 - Demo: Symfony 8.2.
+
+[1.9.3]: https://github.com/nowo-tech/IconSelectorBundle/releases/tag/v1.9.3
 
 ## [1.9.2] - 2026-11-25
 

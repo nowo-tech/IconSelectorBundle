@@ -46,6 +46,7 @@
 - [1.0.1 (2026-03-12)](#101-2026-03-12)
 - [1.0.0 (2026-03-11)](#100-2026-03-11)
 - [Unreleased / 1.x](#unreleased--1x)
+- [To 1.9.3](#to-193)
   - [Twig Extra Bundle (REQ-TWIG-004)](#twig-extra-bundle-req-twig-004)
   - [Twig-CS-Fixer (maintainers)](#twig-cs-fixer-maintainers)
 
@@ -512,6 +513,14 @@ First stable release. No upgrade steps required when installing for the first ti
 - Optional **symfony/http-client** when `use_iconify_collection: true`.
 
 ## Unreleased / 1.x
+
+## To 1.9.3
+
+From **1.9.2**:
+
+```bash
+composer update nowo-tech/icon-selector-bundle
+```
 
 When breaking changes are introduced in future 1.x releases, they will be listed here.
 
