@@ -52,6 +52,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Documentation
+
+- REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable: they
+  are compile-time wiring (services, routes, assets, theme) or security and privacy controls (`icon_sets`, `source`,
+  `use_iconify_collection`, the CSP nonce and `iconify_http_timeout`, the bound on an outbound call to the fixed Iconify
+  host), so the bundle has no settings port and no `runtime_settings` option. No code change.
+
 ## [1.9.3] - 2026-12-13
 
 ### Changed
