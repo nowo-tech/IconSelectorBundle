@@ -247,3 +247,32 @@ Example:
 nowo_icon_selector:
     debug: true
 ```
+
+## Runtime settings (REQ-RUNTIME-004)
+
+**None DB-capable; every setting is env-only, so the bundle has no settings port, no Instance Settings section and no
+`runtime_settings` option.** This is the documentation-only path of REQ-RUNTIME-004 (rule 6).
+
+Most keys decide, when the container is built, which services, routes, assets and theme exist. The others are
+**security controls**: which icons the SVG endpoint may render (`icon_sets`), whether the browser or the server calls
+the third-party Iconify API at all (`source`, `use_iconify_collection`), the CSP nonce, and how long one Iconify request
+may hold a worker (`iconify_http_timeout`, a bound on an outbound call made while a page or the icons API is being
+served). None of them may be loosened from the database. The Iconify host is fixed in the code
+(`https://api.iconify.design`) and is not a setting. A field can still override the presentation defaults (`theme`,
+`icon_sets`) with its own form options.
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `iconify_http_timeout` | float (≥ 0.1, s) | `15.0` | no | yes | **security control**: limit of one outbound request to the fixed Iconify host; exists only with `use_iconify_collection` (the loader service is registered when the container is built) |
+| `use_iconify_collection` | bool | `false` | no | yes | compile-time wiring and **privacy control**: registers the server-side Iconify loader (outbound requests) |
+| `source` | enum\|null | `null` (`iconify` or `bundle`) | no | yes | **privacy / CSP control**: whether browsers call `api.iconify.design` (third-party requests) or stay same-origin |
+| `icon_sets` | list | `heroicons`, `bootstrap-icons` | no | yes | **security control**: the only icon prefixes the list and SVG endpoints serve (per-field option for the picker) |
+| `ux_icons_dir` | string\|null | `null` (`ux_icons.icon_dir` or `assets/icons`) | no | yes | path on disk scanned by `source: ux_icons_local` |
+| `stylesheet_nonce`, `include_stylesheet` | bool | `false` / `true` | no | yes | **CSP** wiring of the widget stylesheet |
+| `icons_api_path` | string | `/api/icon-selector/icons` | no | yes | route path, fixed when the container is built |
+| `emoji_data_url` | string\|null | `null` (bundled dataset) | no | yes | URL the browser fetches; asset wiring (a stored value could point browsers at any host) |
+| `form_theme` | string | `form_div_layout.html.twig` | no | yes | compile-time wiring: selects the Twig form theme prepended to `twig.form_themes` |
+| `theme` | enum | `auto` | no | yes | presentation default of the widget, resolved from the registered bundles at build time (per-field option) |
+| `debug` | bool | `false` | no | yes | development switch for the browser console |
+
+The bundle owns no secret and stores nothing.
