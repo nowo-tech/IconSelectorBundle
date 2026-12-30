@@ -2,7 +2,7 @@
 
 **Baseline spec**: [`spec.md`](spec.md)  
 **Package**: `nowo-tech/icon-selector-bundle`  
-**Last audited**: 2026-11-24 (100%: every tracked `src/` file mapped, emoji / source / theme / render files of 1.6–1.9 added, 1.9.1 once-guard boot; previous: 2026-11-16 1.5.0 service interfaces)
+**Last audited**: 2026-12-30 (1.9.3: coverage summary recounted, 75 files; 2026-11-24, 100%: every tracked `src/` file mapped, emoji / source / theme / render files of 1.6–1.9 added, 1.9.1 once-guard boot; previous: 2026-11-16 1.5.0 service interfaces)
 
 ## Symfony config
 
@@ -152,7 +152,7 @@
 | Validator | 2 | 2 |
 | Emoji data | 2 | 2 |
 | Twig PHP | 2 | 2 |
-| Frontend assets | 21 | 21 |
+| Frontend assets | 24 | 24 |
 | Translations | 7 | 7 |
 | Twig views — form themes | 11 | 11 |
-| **Total production sources** | **72** | **72** |
+| **Total production sources** | **75** | **75** |

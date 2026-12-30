@@ -5,7 +5,8 @@
 
 **Package**: `nowo-tech/icon-selector-bundle`  
 **Configuration root**: `nowo_icon_selector`  
-**Code inventory**: [`code-inventory.md`](code-inventory.md)
+**Code inventory**: [`code-inventory.md`](code-inventory.md)  
+**Spec-driven development**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs/SPEC-DRIVEN-DEVELOPMENT.md)
 
 ---
 
@@ -93,7 +94,7 @@ Symfony **form type** for icon selection with **direct grid**, **search**, and *
 
 ## Success Criteria
 
-- **SC-001**: **72/72** files mapped in inventory.
+- **SC-001**: **75/75** files mapped in inventory.
 - **SC-002**: Config keys match [`docs/CONFIGURATION.md`](../../docs/CONFIGURATION.md).
 - **SC-003**: `composer qa` / CI green.
 
