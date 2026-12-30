@@ -201,7 +201,7 @@ restyle it through the semantic `icon-selector-*` classes and the `--icon-select
 `--icon-selector-panel-max-height` ...).
 
 ```yaml
-# config/packages/nowo_icon_selector.yaml — Symfony Beacon (UiKit host, strict CSP, committed icons only)
+# config/packages/nowo_icon_selector.yaml — host application (UiKit host, strict CSP, committed icons only)
 nowo_icon_selector:
     source: ux_icons_local
     icon_sets: [tabler]

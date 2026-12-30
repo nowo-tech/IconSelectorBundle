@@ -422,7 +422,7 @@ Dependency refresh (bundle and demos), php-cs-fixer ParallelConfig(2). See [UPGR
 
 ### Documentation
 
-- **FrankenPHP worker audit:** [`docs/FRANKENPHP-WORKER-AUDIT.md`](docs/FRANKENPHP-WORKER-AUDIT.md) — full scenario B (no reset) review; W-01 and W-02 resolved.
+- **FrankenPHP worker audit:** [`docs/FRANKENPHP-WORKER-AUDIT.md`](FRANKENPHP-WORKER-AUDIT.md) — full scenario B (no reset) review; W-01 and W-02 resolved.
 - Spec baseline: `FR-WORKER-001` / `FR-WORKER-002` for cacheable choice lists and Iconify failure TTL.
 
 ### Notes
@@ -535,7 +535,7 @@ Dependency refresh (bundle and demos), php-cs-fixer ParallelConfig(2). See [UPGR
 
 ### Added
 
-- **REQ-GIT-001**: Scripts and CI job to reject Cursor `Co-authored-by` trailers (`.scripts/check-no-cursor-coauthor.sh`, `.githooks/commit-msg`, CI `git-hygiene` job, [`docs/GITHUB_CI.md`](docs/GITHUB_CI.md)).
+- **REQ-GIT-001**: Scripts and CI job to reject Cursor `Co-authored-by` trailers (`.scripts/check-no-cursor-coauthor.sh`, `.githooks/commit-msg`, CI `git-hygiene` job, [`docs/GITHUB_CI.md`](GITHUB_CI.md)).
 - **Code of Conduct**: [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) (Contributor Covenant) linked from README and CONTRIBUTING.
 
 ### Changed
@@ -560,7 +560,7 @@ Dependency refresh (bundle and demos), php-cs-fixer ParallelConfig(2). See [UPGR
 ### Added
 
 - **Translations**: Bundled locale files for **German** (`de`), **French** (`fr`), **Italian** (`it`), **Dutch** (`nl`), and **Portuguese** (`pt`) in addition to existing English and Spanish.
-- **GitHub Spec Kit**: [`docs/SPEC-KIT.md`](docs/SPEC-KIT.md), baseline spec [`specs/001-baseline/`](specs/001-baseline/), `.specify/` scaffolding, and Cursor Agent skills (`.cursor/skills/speckit-*`) for spec-driven feature work.
+- **GitHub Spec Kit**: [`docs/SPEC-KIT.md`](SPEC-KIT.md), baseline spec [`specs/001-baseline/`](../specs/001-baseline/), `.specify/` scaffolding, and Cursor Agent skills (`.cursor/skills/speckit-*`) for spec-driven feature work.
 
 ### Fixed
 
@@ -568,7 +568,7 @@ Dependency refresh (bundle and demos), php-cs-fixer ParallelConfig(2). See [UPGR
 
 ### Changed
 
-- **Spec-driven development**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](docs/SPEC-DRIVEN-DEVELOPMENT.md) documents three layers (Spec Kit baseline, product behavior, `REQ-*` traceability) and product-focused user stories.
+- **Spec-driven development**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](SPEC-DRIVEN-DEVELOPMENT.md) documents three layers (Spec Kit baseline, product behavior, `REQ-*` traceability) and product-focused user stories.
 - **Demo Dockerfiles**: Install PHP **`intl`** extension alongside `zip` (Symfony translation/locale support in demo containers).
 
 ### Updated
@@ -577,14 +577,14 @@ Dependency refresh (bundle and demos), php-cs-fixer ParallelConfig(2). See [UPGR
 
 ### Documentation
 
-- **README**: Lists new translation locales and links to [`SPEC-KIT.md`](docs/SPEC-KIT.md).
+- **README**: Lists new translation locales and links to [`SPEC-KIT.md`](SPEC-KIT.md).
 - **SECURITY.md**: Updated SvgSanitizer description to match DOM allowlist behaviour.
 
 ## [1.0.11] - 2026-07-03
 
 ### Added
 
-- **CodeRabbit**: [`.coderabbit.yaml`](.coderabbit.yaml) and [`.github/workflows/coderabbit.yml`](.github/workflows/coderabbit.yml) for automated PR reviews (optional `CODERABBIT_API_KEY` repository secret for CLI reviews; GitHub App also supported).
+- **CodeRabbit**: [`.coderabbit.yaml`](../.coderabbit.yaml) and [`.github/workflows/coderabbit.yml`](../.github/workflows/coderabbit.yml) for automated PR reviews (optional `CODERABBIT_API_KEY` repository secret for CLI reviews; GitHub App also supported).
 
 ### Fixed
 
@@ -607,7 +607,7 @@ Dependency refresh (bundle and demos), php-cs-fixer ParallelConfig(2). See [UPGR
 
 ### Added
 
-- **Documentation**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](docs/SPEC-DRIVEN-DEVELOPMENT.md) — spec-driven development overview, user stories, and `REQ-*` traceability for maintainers.
+- **Documentation**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](SPEC-DRIVEN-DEVELOPMENT.md) — spec-driven development overview, user stories, and `REQ-*` traceability for maintainers.
 
 ### Fixed
 
@@ -696,7 +696,7 @@ Dependency refresh (bundle and demos), php-cs-fixer ParallelConfig(2). See [UPGR
 
 ### Added
 
-- **Stimulus controller (UX component)**: Optional Stimulus controller initializes the icon selector when the element connects (e.g. Turbo frames, HTML injected via API). Register `application.register('icon-selector', IconSelectorController)`. The controller imports the lib directly, so you do not need to load `icon-selector.js` if your app bundle includes the controller. Tom Select CSS still required for `tom_select` mode. See [Usage](docs/USAGE.md#ux-component-stimulus-controller).
+- **Stimulus controller (UX component)**: Optional Stimulus controller initializes the icon selector when the element connects (e.g. Turbo frames, HTML injected via API). Register `application.register('icon-selector', IconSelectorController)`. The controller imports the lib directly, so you do not need to load `icon-selector.js` if your app bundle includes the controller. Tom Select CSS still required for `tom_select` mode. See [Usage](USAGE.md#option-b-use-as-stimulus-controller).
 - **MutationObserver**: When using the script entry point, `runInitAndObserve()` starts a MutationObserver so that containers with `data-controller*="icon-selector"` added dynamically (e.g. from an API response) are initialized automatically.
 - **Demo "Load as UX component"**: Demo pages for the controller pattern and "load in background" (HTML fragment via fetch); routes `demo/background` and `demo/background-fragment` in Symfony 7 and 8 demos.
 - **Debug log in controller**: When debug is on (`data-icon-selector-debug-value="1"`), the Stimulus controller logs "input inicializado" after initializing the container.
